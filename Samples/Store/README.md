@@ -95,7 +95,7 @@ To obtain information about Microsoft Visual Studio and the tools for developing
 ### Related samples
 
 * [Coloring Book app sample](https://github.com/Microsoft/Windows-appsample-coloringbook)
-* [Advertising](/Samples/Advertising)
+* [Advertising (archived)](/archived/Advertising/)
 * [Store sample](/archived/Store/) for JavaScript (archived)
 
 ## System requirements
