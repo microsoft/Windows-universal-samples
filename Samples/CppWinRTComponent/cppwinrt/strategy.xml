@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProjectSchemaDefinitions
+    xmlns="http://schemas.microsoft.com/build/2009/properties"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <Rule Name="Strategy"
+          PageTemplate="tool">
+      <Rule.DisplayName>
+        <sys:String>UWP deployment strategy</sys:String>
+      </Rule.DisplayName>
+
+      <Rule.DataSource>
+        <DataSource Persistence="ProjectFile" />
+      </Rule.DataSource>
+
+      <BoolProperty Name="OutOfProcessComponent"
+                    DisplayName="Out-of-process Server"
+                    Description="Server as out-of-process component" />
+      <BoolProperty Name="ExternalServer"
+                    DisplayName="External Server"
+                    Description="Server is an independent Resource UWP package" />
+      <StringProperty Name="PackageCertificateKeyFile"
+                      DisplayName="Certificate Key File"
+                      Description="Path to the certificate key file used to sign the package. Must include the private key." />
+      <StringProperty Name="PackageCertificatePassword"
+                      DisplayName="Certificate Password"
+                      Description="Private key password for the certificate file" />
+    </Rule>
+</ProjectSchemaDefinitions>
+<!-- vim:set shiftwidth=2:-->

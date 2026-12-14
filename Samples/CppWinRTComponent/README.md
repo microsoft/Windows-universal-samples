@@ -99,6 +99,10 @@ This example demonstrates that RPC proxy and stub generation is no longer requir
     > $password = ConvertTo-SecureString "top-secret" -AsPlainText -Force
     > Export-PfxCertificate -Cert $cert -FilePath DevCert.pfx -Password $password
    ```
+   Import the certificate into the Trusted People store with:
+   ```powershell
+    > Import-PfxCertificate -CertStoreLocation Cert:\LocalMachine\TrustedPeople -FilePath ./DevCert.pfx -Password $password
+   ``` 
    Then build it as follows:
    ```powershell
    # In-process component (`.dll`) that shares a package with the client
@@ -110,6 +114,12 @@ This example demonstrates that RPC proxy and stub generation is no longer requir
    # Out-of-process component (`.exe`) that uses an independent Framework package
    > .\build.ps1 -OutProc -External -CertificatePath DevCert.pfx -CertificatePassword top-secret
    ```
+
+If you build directly in Visual Studio, use the
+[Property Manager](https://learn.microsoft.com/en-us/cpp/build/create-reusable-property-configurations?view=msvc-180)
+to specify the deployment options (`Out-of-process Server`, `External Server`, `Certificate Path`,
+and `Certificate Password`) for the component project.
+Otherwise, the settings will not be shared between the server and client projects.
 
 ## Run the sample
 

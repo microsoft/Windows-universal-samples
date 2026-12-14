@@ -36,34 +36,15 @@ if ($pwd.Path -notmatch "Samples.CppWinRTComponent.cppwinrt")
     cd C:/localrepos/Windows-universal-samples/Samples/CppWinRTComponent/cppwinrt
 }
 
-Get-AppxPackage Microsoft.SDKSamples.CppWinRTComponent* | Remove-AppxPackage
-Get-AppxPackage Microsoft.SDKSamples.Kitchen* | Remove-AppxPackage -ErrorAction SilentlyContinue
-
-clear
 $type = if ($OutProc) { "-p:OutOfProcessComponent=true" } else { "" }
 $package = if ($External) { "-p:ExternalServer=true" } else { "" }
-msbuild -p:Platform=x64 -p:Configuration=$config -p:RestorePackagesConfig=true $type $package -t:"Restore;Build" CppWinRTComponent.slnx 
+$cpath = if ($External) { "-p:PackageCertificateKeyFile=$CertificatePath" } else { "" }
+$cpass = if ($External) { "-p:PackageCertificatePassword=$CertificatePassword" } else { "" }
+msbuild -p:Platform=x64 -p:Configuration=$config -p:RestorePackagesConfig=true $type $package $cpath $cpass -t:"Restore;Build" CppWinRTComponent.slnx 
 
 if (-not (Test-Path $Env:TMP/Execute-AppxRecipe.ps1))
 {
     iwr -Uri https://gist.githubusercontent.com/MiguelBarro/6c993b519e1b2a0c2406357194f66489/raw/1d7a20861e43a07fbd501eb01971058730cb7756/Execute-AppxRecipe.ps1 -OutFile $Env:TMP/Execute-AppxRecipe.ps1
-}
-
-if ($external)
-{ # registering the external server package
-    $appxpath = gci -Recurse -Path "$PSScriptRoot/*" -Filter CppWinRTComponent_server*${config}.appx
-    if (-not $appxpath)
-    {
-        $appxpath = gci -Recurse -Path "$PSScriptRoot/*" -Filter CppWinRTComponent_server*x64.appx
-    }
-    $appxpath = $appxpath.FullName | Split-Path
-    pushd $appxpath
-    # Framework packages cannot be registered in developer mode like Add-AppxPackage does, fallback to proper install
-    # Sign the package with the provided certificate
-    signtool.exe sign /fd SHA256 /f $CertificatePath /p $CertificatePassword (gi *.appx).FullName 
-    # Install
-    & ./Install.ps1 -Force -SkipLoggingTelemetry -CertificatePath $CertificatePath
-    popd
 }
 
 # registering C++/CX client

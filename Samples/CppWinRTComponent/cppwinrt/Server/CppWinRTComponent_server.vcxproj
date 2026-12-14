@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <PropertyGroup Label="Arguments">
-    <ExternalServer Condition="'$(ExternalServer)' == ''">false</ExternalServer>
-    <OutOfProcessComponent Condition="'$(OutOfProcessComponent)' == ''">false</OutOfProcessComponent>
-  </PropertyGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildThisFileDirectory), CppWinRTComponent.slnx))/strategy.props" Condition="" />
+  </ImportGroup>
+  <ItemGroup Label="Rules">
+    <PropertyPageSchema Include="$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildThisFileDirectory), CppWinRTComponent.slnx))/strategy.xml" />
+  </ItemGroup>
   <PropertyGroup Label="InProcess" Condition="'$(OutOfProcessComponent)' == 'false'">
     <AppContainerApplication>true</AppContainerApplication>
     <GenerateManifest>false</GenerateManifest>
     <ConfigurationType>DynamicLibrary</ConfigurationType>
   </PropertyGroup>
   <PropertyGroup Label="OutOfProcess" Condition="'$(OutOfProcessComponent)' == 'true'">
+    <GenerateAppxPackageOnBuild Condition="'$(ExternalServer)' == 'true'">true</GenerateAppxPackageOnBuild>
     <Keyword>WindowsRuntimeComponent</Keyword>
     <TargetPlatformIdentifier>UAP</TargetPlatformIdentifier>
     <PublishableProject>false</PublishableProject>
@@ -185,4 +188,19 @@
         Query="/uap:Package/uap:Identity/@Name"
         Value="$(TargetName).$(Configuration)" />
   </Target>
+  <Target Name="UninstallServerPackage" Condition="'$(GenerateAppxPackageOnBuild)' == 'true'" BeforeTargets="Build">
+    <!-- Unregister the app package if it is already installed. -->
+    <Exec Command="powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command &quot; &amp; { $ErrorActionPreference = 'Ignore'; Get-AppxPackage | ? Dependencies -match $(TargetName).$(Configuration) | Remove-AppxPackage; Get-AppxPackage -Name $(TargetName).$(Configuration) | Remove-AppxPackage }&quot;" />
+  </Target>
+  <Target Name="RegisterServerPackage" Condition="'$(GenerateAppxPackageOnBuild)' == 'true'" AfterTargets="Build">
+    <ItemGroup>
+      <InstallScript Include="@(PackagingFileWrites)" Condition="'%(Filename)%(Extension)' == 'Install.ps1'" />
+    </ItemGroup>
+    <!-- Execute the Install.ps1 script to install the app package to the local machine. -->
+    <Exec
+      Command="powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File &quot;%(InstallScript.FullPath)&quot; -SkipLoggingTelemetry"
+      EnvironmentVariables="PSModulePath=;"
+      />
+  </Target>
 </Project>
+<!-- vim:set shiftwidth=2:-->

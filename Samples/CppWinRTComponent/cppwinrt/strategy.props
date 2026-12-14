@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Arguments">
+    <ExternalServer Condition="'$(ExternalServer)' == ''">false</ExternalServer>
+    <OutOfProcessComponent Condition="'$(OutOfProcessComponent)' == ''">false</OutOfProcessComponent>
+    <AppxPackageSigningEnabled>$(ExternalServer)</AppxPackageSigningEnabled>
+    <PackageCertificateKeyFile Condition="'$(ExternalServer)' == 'true' and '$(PackageCertificateKeyFile)' == ''">$(MSBuildThisFileDirectory)DevCert.pfx</PackageCertificateKeyFile>
+    <PackageCertificatePassword Condition="'$(ExternalServer)' == 'true' and '$(PackageCertificatePassword)' == ''">top-secret</PackageCertificatePassword>
+  </PropertyGroup>
+</Project>
+<!-- vim:set shiftwidth=2:-->
