@@ -8,6 +8,8 @@
   </ItemGroup>
   <PropertyGroup>
     <SharedContentDir>$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildThisFileDirectory), LICENSE))\SharedContent</SharedContentDir>
+    <SolutionSharedContentDir>$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildThisFileDirectory), README.md))\cppwinrt\shared</SolutionSharedContentDir>
+    <ServerDir>$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildThisFileDirectory), README.md))\cppwinrt\Server</ServerDir>
   </PropertyGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{be8bca26-4e72-49bb-bcea-0a507b0ea66a}</ProjectGuid>
@@ -123,16 +125,16 @@
     </ClInclude>
     <ClInclude Include="SampleConfiguration.h" />
     <ClInclude Include="Scenario1_OvenClient.xaml.h">
-      <DependentUpon>Scenario1_OvenClient.xaml</DependentUpon>
+      <DependentUpon>$(SolutionSharedContentDir)\Scenario1_OvenClient.xaml</DependentUpon>
     </ClInclude>
     <ClInclude Include="Scenario2_OvenClientWRL.xaml.h">
-      <DependentUpon>Scenario2_OvenClientWRL.xaml</DependentUpon>
+      <DependentUpon>$(SolutionSharedContentDir)\Scenario2_OvenClientWRL.xaml</DependentUpon>
     </ClInclude>
     <ClInclude Include="Scenario3_CustomException.xaml.h">
-      <DependentUpon>Scenario3_CustomException.xaml</DependentUpon>
+      <DependentUpon>$(SolutionSharedContentDir)\Scenario3_CustomException.xaml</DependentUpon>
     </ClInclude>
     <ClInclude Include="Scenario4_CustomExceptionWRL.xaml.h">
-      <DependentUpon>Scenario4_CustomExceptionWRL.xaml</DependentUpon>
+      <DependentUpon>$(SolutionSharedContentDir)\Scenario4_CustomExceptionWRL.xaml</DependentUpon>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -145,10 +147,10 @@
     <Page Include="$(SharedContentDir)\xaml\Styles.xaml">
       <Link>Styles\Styles.xaml</Link>
     </Page>
-    <Page Include="Scenario1_OvenClient.xaml" />
-    <Page Include="Scenario2_OvenClientWRL.xaml" />
-    <Page Include="Scenario3_CustomException.xaml" />
-    <Page Include="Scenario4_CustomExceptionWRL.xaml">
+    <Page Include="$(SolutionSharedContentDir)\Scenario1_OvenClient.xaml" />
+    <Page Include="$(SolutionSharedContentDir)\Scenario2_OvenClientWRL.xaml" />
+    <Page Include="$(SolutionSharedContentDir)\Scenario3_CustomException.xaml" />
+    <Page Include="$(SolutionSharedContentDir)\Scenario4_CustomExceptionWRL.xaml">
       <SubType>Designer</SubType>
     </Page>
   </ItemGroup>
@@ -185,16 +187,16 @@
     </ClCompile>
     <ClCompile Include="SampleConfiguration.cpp" />
     <ClCompile Include="Scenario1_OvenClient.xaml.cpp">
-      <DependentUpon>Scenario1_OvenClient.xaml</DependentUpon>
+      <DependentUpon>$(SolutionSharedContentDir)\Scenario1_OvenClient.xaml</DependentUpon>
     </ClCompile>
     <ClCompile Include="Scenario2_OvenClientWRL.xaml.cpp">
-      <DependentUpon>Scenario2_OvenClientWRL.xaml</DependentUpon>
+      <DependentUpon>$(SolutionSharedContentDir)\Scenario2_OvenClientWRL.xaml</DependentUpon>
     </ClCompile>
     <ClCompile Include="Scenario3_CustomException.xaml.cpp">
-      <DependentUpon>Scenario3_CustomException.xaml</DependentUpon>
+      <DependentUpon>$(SolutionSharedContentDir)\Scenario3_CustomException.xaml</DependentUpon>
     </ClCompile>
     <ClCompile Include="Scenario4_CustomExceptionWRL.xaml.cpp">
-      <DependentUpon>Scenario4_CustomExceptionWRL.xaml</DependentUpon>
+      <DependentUpon>$(SolutionSharedContentDir)\Scenario4_CustomExceptionWRL.xaml</DependentUpon>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -222,7 +224,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference
-        Include="..\Server\CppWinRTComponent_server.vcxproj"
+        Include="$(ServerDir)\CppWinRTComponent_server.vcxproj"
         Condition="'$(ExternalServer)' == 'false'">
     <Project>{cbcfa6fd-856d-470b-ba8d-371d865a4974}</Project>
     </ProjectReference>
