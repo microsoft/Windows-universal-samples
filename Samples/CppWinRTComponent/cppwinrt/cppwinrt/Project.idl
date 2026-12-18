@@ -1,0 +1,29 @@
+namespace SDKTemplate
+{
+    namespace WRLInProcessWinRTComponent
+    { 
+        [default_interface]
+        runtimeclass OvenClient : Windows.UI.Xaml.Controls.Page
+        {
+            OvenClient();
+        }
+
+        [default_interface]
+        runtimeclass OvenClientWRL : Windows.UI.Xaml.Controls.Page
+        {
+            OvenClientWRL();
+        }
+
+        [default_interface]
+        runtimeclass CustomException : Windows.UI.Xaml.Controls.Page
+        {
+            CustomException();
+        }
+
+        [default_interface]
+        runtimeclass CustomExceptionWRL : Windows.UI.Xaml.Controls.Page
+        {
+            CustomExceptionWRL();
+        }
+    }
+}

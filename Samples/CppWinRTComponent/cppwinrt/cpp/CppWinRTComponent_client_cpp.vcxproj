@@ -12,6 +12,7 @@
     <ServerDir>$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildThisFileDirectory), README.md))\cppwinrt\Server</ServerDir>
   </PropertyGroup>
   <PropertyGroup Label="Globals">
+    <TargetName>Microsoft.SDKSamples.CppWinRTComponent.CPP</TargetName>
     <ProjectGuid>{be8bca26-4e72-49bb-bcea-0a507b0ea66a}</ProjectGuid>
     <RootNamespace>SDKTemplate</RootNamespace>
     <DefaultLanguage>en-US</DefaultLanguage>
@@ -239,7 +240,7 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
-  <Target Name="AfterGenerateAppxManifest" Condition="'$(ExternalServer)' == 'true'" AfterTargets="GenerateAppxManifest">
+  <Target Name="AfterGenerateAppxManifest" Condition="'$(ExternalServer)' == 'true'">
     <PropertyGroup>
       <Namespace>
         <Namespace Prefix="uap" Uri="http://schemas.microsoft.com/appx/manifest/foundation/windows10" />
@@ -250,5 +251,9 @@
         Namespaces="$(Namespace)"
         Query="/uap:Package/uap:Dependencies/uap:PackageDependency[@Name='Microsoft.SDKSamples.Kitchen']/@Name"
         Value="Microsoft.SDKSamples.Kitchen.$(Configuration)" />
+  </Target>
+  <Target Name="BeforeGenerateAppxManifest">
+    <!-- Unregister the app package if it is already installed. -->
+    <Exec Command="powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command &quot; &amp; { $ErrorActionPreference = 'Ignore'; Get-AppxPackage -Name $(TargetName) | Remove-AppxPackage }&quot;" />
   </Target>
 </Project>

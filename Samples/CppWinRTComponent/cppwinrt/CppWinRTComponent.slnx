@@ -11,12 +11,12 @@
     <Deploy Solution="*|x64" />
     <Deploy Solution="*|Win32" />
   </Project>
-  <!-- <Project Path="cppwinrt/CppWinRTComponent_client_cppwinrt.vcxproj" Id="5086158a-946a-407a-aad2-5e7ed0da3d09"> -->
-    <!-- <BuildDependency Project="Server/CppWinRTComponent_server.vcxproj" /> -->
-    <!-- <Deploy Solution="*|ARM" /> -->
-    <!-- <Deploy Solution="*|x64" /> -->
-    <!-- <Deploy Solution="*|Win32" /> -->
-  <!-- </Project> -->
+  <Project Path="cppwinrt/CppWinRTComponent_client_cppwinrt.vcxproj" Id="5086158a-946a-407a-aad2-5e7ed0da3d09">
+    <BuildDependency Project="Server/CppWinRTComponent_server.vcxproj" />
+    <Deploy Solution="*|ARM" />
+    <Deploy Solution="*|x64" />
+    <Deploy Solution="*|Win32" />
+  </Project>
   <Project Path="Server/CppWinRTComponent_server.vcxproj" Id="cbcfa6fd-856d-470b-ba8d-371d865a4974">
   </Project>
 </Solution>

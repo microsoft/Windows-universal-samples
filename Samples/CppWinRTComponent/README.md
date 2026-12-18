@@ -121,6 +121,15 @@ to specify the deployment options (`Out-of-process Server`, `External Server`, `
 and `Certificate Password`) for the component project.
 Otherwise, the settings will not be shared between the server and client projects.
 
+
+> [!NOTE]
+> Only [UWP framework packages](https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/framework-packages/framework-packages-overview)
+> can be activated by other UWP apps. A server must be packaged as a *framework package* to be activated by a client
+> outside its own package. The `External` switch in the `build.ps1` script, or the `External Server` option in the
+> IDE property sheet, builds the component as a *framework package*. The `AppxManifest.xml` file of a *framework
+> package* has the `Framework` attribute set to `true` in the `<Package>` element and cannot declare dependencies
+> on other packages.
+
 ## Run the sample
 
 From a PowerShell prompt:
@@ -128,4 +137,6 @@ From a PowerShell prompt:
 > $publisherid = (Get-AppxPackage Microsoft.SDKSamples.CppWinRTComponent.CPP).PublisherId
 # C++/CX client
 > Start-Process shell:appsFolder\Microsoft.SDKSamples.CppWinRTComponent.CPP_$publisherid!Microsoft.SDKSamples.CppWinRTComponent.CPP
+# C++/WinRT client
+> Start-Process shell:appsFolder\Microsoft.SDKSamples.CppWinRTComponent.CPPWINRT_$publisherid!Microsoft.SDKSamples.CppWinRTComponent.CPPWINRT
 ```

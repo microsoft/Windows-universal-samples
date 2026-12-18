@@ -9,6 +9,11 @@ Param(
     [Parameter(ParameterSetName = "External")]
     [String]$Config="Debug",
 
+    [ValidateSet("x64", "Win32", "ARM")]
+    [Parameter(ParameterSetName = "Normal")]
+    [Parameter(ParameterSetName = "External")]
+    [String]$Platform="x64",
+
     [Parameter(ParameterSetName = "Normal")]
     [Parameter(ParameterSetName = "External")]
     [Switch]$OutProc = $false,
@@ -40,7 +45,7 @@ $type = if ($OutProc) { "-p:OutOfProcessComponent=true" } else { "" }
 $package = if ($External) { "-p:ExternalServer=true" } else { "" }
 $cpath = if ($External) { "-p:PackageCertificateKeyFile=$CertificatePath" } else { "" }
 $cpass = if ($External) { "-p:PackageCertificatePassword=$CertificatePassword" } else { "" }
-msbuild -p:Platform=x64 -p:Configuration=$config -p:RestorePackagesConfig=true $type $package $cpath $cpass -t:"Restore;Build" CppWinRTComponent.slnx 
+msbuild -p:Platform=$Platform -p:Configuration=$config -p:RestorePackagesConfig=true $type $package $cpath $cpass -t:"Restore;Build" CppWinRTComponent.slnx
 
 if (-not (Test-Path $Env:TMP/Execute-AppxRecipe.ps1))
 {
@@ -49,8 +54,8 @@ if (-not (Test-Path $Env:TMP/Execute-AppxRecipe.ps1))
 
 # registering C++/CX client
 $params = @{
-    AppxRecipePath = "$PSScriptRoot/x64/$config/CppWinRTComponent_client_cpp/CppWinRTComponent_client_cpp.build.appxrecipe"
-    LayoutPath = "$PSScriptRoot/x64/$config/CppWinRTComponent_client_cpp/AppX"
+    AppxRecipePath = "$PSScriptRoot/$Platform/$config/CppWinRTComponent_client_cpp/CppWinRTComponent_client_cpp.build.appxrecipe"
+    LayoutPath = "$PSScriptRoot/$Platform/$config/CppWinRTComponent_client_cpp/AppX"
     Force = $true
 }
 & $env:TMP/Execute-AppxRecipe.ps1 @params
@@ -58,8 +63,25 @@ pushd $params.LayoutPath
 Add-AppxPackage -Register AppxManifest.xml
 popd
 
-# $publisherid = (Get-AppxPackage Microsoft.SDKSamples.CppWinRTComponent*).PublisherId
+# registering C++/WinRT client
+$params = @{
+    AppxRecipePath = "$PSScriptRoot/$Platform/$config/CppWinRTComponent_client_cppwinrt/CppWinRTComponent_client_cppwinrt.build.appxrecipe"
+    LayoutPath = "$PSScriptRoot/$Platform/$config/CppWinRTComponent_client_cppwinrt/AppX"
+    Force = $true
+}
+& $env:TMP/Execute-AppxRecipe.ps1 @params
+pushd $params.LayoutPath
+Add-AppxPackage -Register AppxManifest.xml
+popd
+
+# $publisherid = (Get-AppxPackage Microsoft.SDKSamples.CppWinRTComponent*).PublisherId | select -First 1
+# # C++/CX client
 # cdbx64 -plmPackage Microsoft.SDKSamples.CppWinRTComponent.CPP_1.0.0.0_x64__$publisherid -plmApp Microsoft.SDKSamples.CppWinRTComponent.CPP
 # explorer.exe shell:appsFolder\Microsoft.SDKSamples.CppWinRTComponent.CPP_$publisherid!Microsoft.SDKSamples.CppWinRTComponent.CPP
 # start shell:appsFolder\Microsoft.SDKSamples.CppWinRTComponent.CPP_$publisherid!Microsoft.SDKSamples.CppWinRTComponent.CPP
 # Start-Process shell:appsFolder\Microsoft.SDKSamples.CppWinRTComponent.CPP_$publisherid!Microsoft.SDKSamples.CppWinRTComponent.CPP
+# # C++/WinRT client
+# cdbx64 -plmPackage Microsoft.SDKSamples.CppWinRTComponent.CPPWINRT_1.0.0.0_x64__$publisherid -plmApp Microsoft.SDKSamples.CppWinRTComponent.CPPWINRT
+# explorer.exe shell:appsFolder\Microsoft.SDKSamples.CppWinRTComponent.CPPWINRT_$publisherid!Microsoft.SDKSamples.CppWinRTComponent.CPPWINRT
+# start shell:appsFolder\Microsoft.SDKSamples.CppWinRTComponent.CPPWINRT_$publisherid!Microsoft.SDKSamples.CppWinRTComponent.CPPWINRT
+# Start-Process shell:appsFolder\Microsoft.SDKSamples.CppWinRTComponent.CPPWINRT_$publisherid!Microsoft.SDKSamples.CppWinRTComponent.CPPWINRT
